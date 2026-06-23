@@ -3305,5 +3305,168 @@ setTimeout(() => {
   }
 }, 100);
 </script>
+<!-- ═══════════════════════════════════════════════════════════════
+     SYNC VIA GITHUB GIST
+     À coller avant la fermeture de </body>
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+  (function() {
+    // ─── CONFIGURATION ───
+    // Remplace par l'ID de ton Gist (ex: "abc123def456")
+    const GIST_ID = "TON_GIST_ID_ICI";
+    // Ton token GitHub (avec scope "gist") — à générer dans Settings > Developer settings > Personal access tokens
+    const GITHUB_TOKEN = "TON_GITHUB_TOKEN_ICI";
+
+    // ─── FONCTIONS DE SYNC ───
+    async function syncWithGist() {
+      if (GIST_ID === "TON_GIST_ID_ICI" || GITHUB_TOKEN === "TON_GITHUB_TOKEN_ICI") {
+        console.warn("⚠️ Sync : configure GIST_ID et GITHUB_TOKEN");
+        return;
+      }
+
+      try {
+        // 1. Récupérer la version distante
+        const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+          headers: { "Authorization": `token ${GITHUB_TOKEN}` }
+        });
+        if (!res.ok) throw new Error("Erreur fetch Gist");
+        const gist = await res.json();
+        const remoteContent = gist.files["ultratrack_data.json"]?.content || "{}";
+        const remoteState = JSON.parse(remoteContent);
+
+        // 2. Récupérer la version locale
+        const raw = localStorage.getItem(STORE_KEY);
+        const localState = raw ? JSON.parse(raw) : {};
+
+        // 3. Fusion intelligente : prend la version la plus récente (timestamp)
+        const localTime = localState._syncTimestamp || 0;
+        const remoteTime = remoteState._syncTimestamp || 0;
+
+        let merged = null;
+        if (localTime >= remoteTime) {
+          merged = localState;
+        } else {
+          merged = remoteState;
+        }
+
+        // 4. Appliquer l'état fusionné
+        if (merged && Object.keys(merged).length > 0) {
+          // Conserver les références existantes
+          state = { ...DEFAULT_STATE, ...merged };
+          if (!state.logs) state.logs = {};
+          if (!state.water) state.water = {};
+          if (!state.calGoals) state.calGoals = {};
+          if (!state.habitLogs) state.habitLogs = {};
+          if (!state.tasks) state.tasks = [];
+          if (!state.mealPlans) state.mealPlans = [];
+          if (!state.workoutSessions) state.workoutSessions = [];
+          if (!state.dailyRewards) state.dailyRewards = [];
+          if (!state.workoutTemplates) state.workoutTemplates = [];
+          state.settings = { ...DEFAULT_STATE.settings, ...(merged.settings || {}) };
+          save();
+        }
+
+        // 5. Mettre à jour le timestamp local
+        state._syncTimestamp = Date.now();
+        save();
+
+        // 6. Pousser vers le Gist si la version locale est plus récente ou égale
+        if (localTime >= remoteTime || !remoteState._syncTimestamp) {
+          await pushToGist();
+        }
+
+        // 7. Recharger l'UI
+        refreshAllUI();
+        console.log("✅ Sync terminée");
+      } catch (e) {
+        console.error("❌ Erreur de sync:", e);
+      }
+    }
+
+    async function pushToGist() {
+      try {
+        const payload = {
+          files: {
+            "ultratrack_data.json": {
+              content: JSON.stringify(state, null, 2)
+            }
+          }
+        };
+        const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+          method: "PATCH",
+          headers: {
+            "Authorization": `token ${GITHUB_TOKEN}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Erreur push Gist");
+        console.log("✅ Push Gist réussi");
+      } catch (e) {
+        console.error("❌ Erreur push:", e);
+      }
+    }
+
+    function refreshAllUI() {
+      // Rafraîchir la page active
+      const activePage = document.querySelector(".page.active");
+      if (activePage) {
+        const id = activePage.id.replace("page-", "");
+        showPage(id);
+      } else {
+        showPage("dashboard");
+      }
+    }
+
+    // ─── SAUVEGARDE AUTO AVEC SYNC ───
+    const originalSave = window.save;
+    window.save = function() {
+      if (originalSave) originalSave();
+
+      // Mettre à jour le timestamp
+      state._syncTimestamp = Date.now();
+
+      // Push en arrière-plan (pas d'attente)
+      if (GIST_ID !== "TON_GIST_ID_ICI" && GITHUB_TOKEN !== "TON_GITHUB_TOKEN_ICI") {
+        pushToGist().catch(() => {});
+      }
+    };
+
+    // ─── LANCER LA SYNC AU CHARGEMENT ───
+    window.addEventListener("load", () => {
+      // Attendre que l'init soit terminée
+      setTimeout(syncWithGist, 500);
+
+      // Sync toutes les 30 secondes
+      setInterval(syncWithGist, 30000);
+    });
+
+    // ─── BOUTON DE SYNC MANUEL DANS LE DASHBOARD ───
+    window.manualSync = syncWithGist;
+
+    // Ajouter un bouton dans les Quick Actions
+    document.addEventListener("DOMContentLoaded", () => {
+      const quickActions = document.querySelector(".quick-actions");
+      if (quickActions) {
+        const syncBtn = document.createElement("button");
+        syncBtn.className = "qbtn";
+        syncBtn.innerHTML = `<span class="icon">🔄</span> Sync`;
+        syncBtn.onclick = () => {
+          syncBtn.textContent = "⏳ Syncing...";
+          syncWithGist().finally(() => {
+            syncBtn.innerHTML = `<span class="icon">🔄</span> Sync`;
+          });
+        };
+        quickActions.appendChild(syncBtn);
+      }
+    });
+
+    // Exposer pour le debug
+    window.syncWithGist = syncWithGist;
+    window.pushToGist = pushToGist;
+
+    console.log("🔄 Sync Gist initialisée");
+  })();
+</script>
 </body>
 </html>
