@@ -7,6 +7,358 @@
 <title>Ultra-Track</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
+/* ─── RESPONSIVE MOBILE AMÉLIORÉ ─── */
+
+/* Pour les écrans jusqu'à 768px */
+@media (max-width: 768px) {
+  /* Sidebar réduite à une bande étroite */
+  .sidebar {
+    width: 56px !important;
+    min-width: 56px !important;
+    overflow: visible !important;
+  }
+
+  /* Cacher tous les textes et labels */
+  .sidebar .brand .brand-name,
+  .sidebar .brand .brand-sub,
+  .sidebar .nav-section .nav-label,
+  .sidebar .nav-btn span:not(.nav-icon),
+  .sidebar .sidebar-summary .label,
+  .sidebar .sidebar-summary .summary-row .key,
+  .sidebar .sidebar-summary .summary-row .val {
+    display: none !important;
+  }
+
+  /* Centrer les icônes */
+  .sidebar .nav-btn {
+    padding: 10px !important;
+    justify-content: center !important;
+    min-width: 40px !important;
+    margin: 2px 4px !important;
+    border-radius: 8px !important;
+  }
+
+  .sidebar .nav-btn .nav-icon {
+    font-size: 20px !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  /* Réduire le logo */
+  .sidebar .brand {
+    padding: 12px 8px 8px !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .sidebar .brand-logo {
+    gap: 0 !important;
+    justify-content: center !important;
+  }
+
+  .sidebar .brand-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 16px !important;
+  }
+
+  /* Sidebar summary réduit */
+  .sidebar .sidebar-summary {
+    padding: 8px !important;
+    margin: 8px 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+
+  .sidebar .sidebar-summary .summary-bar {
+    height: 3px !important;
+  }
+
+  /* Indicateur de survol pour montrer qu'il y a des infos */
+  .sidebar .sidebar-summary::after {
+    content: "📊";
+    font-size: 14px;
+    text-align: center;
+    color: var(--text3);
+  }
+
+  /* Main content prend tout l'espace */
+  .main {
+    margin-left: 0 !important;
+    width: calc(100% - 56px) !important;
+  }
+
+  /* Pages avec padding réduit */
+  .page {
+    padding: 12px 14px !important;
+  }
+
+  /* Titres plus petits */
+  .page-title {
+    font-size: 22px !important;
+  }
+
+  /* Grilles en colonne unique */
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Dashboard top en colonne */
+  .dashboard-top {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Big progress circle réduit */
+  .big-progress-circle {
+    width: 120px !important;
+    height: 120px !important;
+  }
+  .big-progress-circle svg {
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  /* Quick actions en grille */
+  .quick-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+  .quick-actions .qbtn {
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    justify-content: center !important;
+  }
+  .quick-actions .qbtn .icon {
+    font-size: 14px !important;
+  }
+
+  /* Cartes avec padding réduit */
+  .card {
+    padding: 14px !important;
+  }
+
+  /* Stats cards */
+  .stat {
+    padding: 12px 14px !important;
+  }
+  .stat-value {
+    font-size: 24px !important;
+  }
+
+  /* Timer display */
+  .timer-display {
+    font-size: 38px !important;
+  }
+
+  /* Meal plan items */
+  .meal-plan-item {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+  .meal-plan-item .mp-time {
+    font-size: 11px !important;
+    min-width: 40px !important;
+  }
+  .meal-plan-item .mp-name {
+    font-size: 12px !important;
+  }
+
+  /* Task items */
+  .task-item {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .task-body .task-name {
+    font-size: 12px !important;
+  }
+  .task-meta {
+    font-size: 9px !important;
+    gap: 4px !important;
+  }
+
+  /* Form rows en colonne */
+  .form-row.c2,
+  .form-row.c3,
+  .form-row.c4 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  /* Date nav */
+  .date-nav {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+  .date-nav-btn {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 13px !important;
+  }
+  .date-nav-today {
+    font-size: 10px !important;
+    padding: 0 10px !important;
+    height: 30px !important;
+    display: inline-block !important;
+  }
+  .date-picker {
+    font-size: 11px !important;
+    height: 30px !important;
+    padding: 2px 6px !important;
+  }
+
+  /* Calendar */
+  .cal-day {
+    min-height: 50px !important;
+    padding: 4px 3px !important;
+  }
+  .cal-day-num {
+    font-size: 10px !important;
+  }
+  .cal-hdr {
+    font-size: 8px !important;
+    padding: 4px 0 !important;
+  }
+
+  /* Recipe layout */
+  .recipe-layout {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Modals */
+  .modal {
+    padding: 16px !important;
+    max-width: 98vw !important;
+    max-height: 95vh !important;
+  }
+  .modal-lg,
+  .modal-sm {
+    width: 98vw !important;
+  }
+  .modal-title {
+    font-size: 18px !important;
+  }
+
+  /* Tabs */
+  .tab-bar {
+    gap: 0 !important;
+  }
+  .tab-btn {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+
+  /* Sleep log */
+  .sleep-log {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .sleep-duration {
+    font-size: 18px !important;
+    min-width: 45px !important;
+  }
+
+  /* Journal */
+  .journal-entry {
+    padding: 12px !important;
+  }
+  .journal-text {
+    font-size: 12px !important;
+  }
+
+  /* Workout */
+  .workout-session {
+    padding: 10px !important;
+  }
+  .workout-session .ws-name {
+    font-size: 13px !important;
+  }
+
+  /* Export preview */
+  .export-preview {
+    padding: 12px !important;
+    font-size: 11px !important;
+  }
+  .export-preview .ep-title {
+    font-size: 18px !important;
+  }
+
+  /* Settings */
+  .settings-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    padding: 10px 0 !important;
+  }
+  .settings-val .form-input {
+    width: 100% !important;
+  }
+}
+
+/* ─── TRÈS PETITS ÉCRANS (moins de 400px) ─── */
+@media (max-width: 400px) {
+  .sidebar {
+    width: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .main {
+    width: calc(100% - 44px) !important;
+  }
+
+  .page {
+    padding: 8px 8px !important;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 4px !important;
+  }
+  .quick-actions .qbtn {
+    font-size: 10px !important;
+    padding: 4px 6px !important;
+  }
+  .quick-actions .qbtn .icon {
+    font-size: 12px !important;
+  }
+
+  .page-title {
+    font-size: 18px !important;
+  }
+
+  .stat-value {
+    font-size: 20px !important;
+  }
+
+  .big-progress-circle {
+    width: 90px !important;
+    height: 90px !important;
+  }
+  .big-progress-circle svg {
+    width: 90px !important;
+    height: 90px !important;
+  }
+  .bpc-val {
+    font-size: 20px !important;
+  }
+  .bpc-label {
+    font-size: 8px !important;
+  }
+
+  .timer-display {
+    font-size: 28px !important;
+  }
+
+  .card-title {
+    font-size: 10px !important;
+  }
+}
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
