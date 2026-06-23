@@ -359,6 +359,433 @@
     font-size: 10px !important;
   }
 }
+/* ─── RESPONSIVE MOBILE CORRIGÉ ─── */
+
+@media (max-width: 768px) {
+  /* Sidebar fixe et scrollable */
+  .sidebar {
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    z-index: 100 !important;
+    background: var(--surface) !important;
+    border-right: 1px solid var(--border) !important;
+    padding-bottom: 10px !important;
+  }
+
+  /* Cacher les textes qui dépassent */
+  .sidebar .brand .brand-name,
+  .sidebar .brand .brand-sub,
+  .sidebar .nav-section .nav-label,
+  .sidebar .nav-btn span:not(.nav-icon),
+  .sidebar .sidebar-summary .label,
+  .sidebar .sidebar-summary .summary-row .key,
+  .sidebar .sidebar-summary .summary-row .val {
+    display: none !important;
+  }
+
+  /* Centrer les icônes */
+  .sidebar .nav-btn {
+    padding: 8px !important;
+    justify-content: center !important;
+    min-width: 40px !important;
+    margin: 2px 4px !important;
+    border-radius: 8px !important;
+    font-size: 0 !important; /* Cacher le texte */
+  }
+
+  .sidebar .nav-btn .nav-icon {
+    font-size: 18px !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  /* Empêcher le texte de déborder */
+  .sidebar .nav-btn::after {
+    content: none !important;
+  }
+
+  /* Brand réduit */
+  .sidebar .brand {
+    padding: 10px 4px 8px !important;
+    display: flex !important;
+    justify-content: center !important;
+    border-bottom: 1px solid var(--border) !important;
+    margin-bottom: 4px !important;
+  }
+
+  .sidebar .brand-logo {
+    gap: 0 !important;
+    justify-content: center !important;
+  }
+
+  .sidebar .brand-icon {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 14px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Sidebar summary réduit */
+  .sidebar .sidebar-summary {
+    padding: 6px !important;
+    margin: 6px 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+  }
+
+  .sidebar .sidebar-summary .summary-bar {
+    height: 2px !important;
+  }
+
+  .sidebar .sidebar-summary .summary-row {
+    display: none !important;
+  }
+
+  .sidebar .sidebar-summary::after {
+    content: "📊";
+    font-size: 16px;
+    text-align: center;
+    color: var(--text3);
+    padding: 2px 0;
+  }
+
+  /* Main content avec marge pour la sidebar */
+  .main {
+    margin-left: 56px !important;
+    width: calc(100% - 56px) !important;
+    height: 100vh !important;
+    overflow-y: auto !important;
+  }
+
+  /* Pages avec padding */
+  .page {
+    padding: 12px 14px !important;
+  }
+
+  /* Titres */
+  .page-title {
+    font-size: 20px !important;
+  }
+
+  /* Grilles en colonne unique */
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Dashboard top */
+  .dashboard-top {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Big progress circle */
+  .big-progress-circle {
+    width: 120px !important;
+    height: 120px !important;
+  }
+  .big-progress-circle svg {
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  /* Quick actions */
+  .quick-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+  .quick-actions .qbtn {
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .quick-actions .qbtn .icon {
+    font-size: 14px !important;
+  }
+
+  /* Cartes */
+  .card {
+    padding: 14px !important;
+  }
+  .card-title {
+    font-size: 10px !important;
+  }
+
+  /* Stats */
+  .stat {
+    padding: 12px 14px !important;
+  }
+  .stat-value {
+    font-size: 24px !important;
+  }
+
+  /* Timer */
+  .timer-display {
+    font-size: 38px !important;
+  }
+
+  /* Meal plan */
+  .meal-plan-item {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+  .meal-plan-item .mp-time {
+    font-size: 11px !important;
+    min-width: 40px !important;
+  }
+  .meal-plan-item .mp-name {
+    font-size: 12px !important;
+  }
+
+  /* Tasks */
+  .task-item {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .task-body .task-name {
+    font-size: 12px !important;
+  }
+  .task-meta {
+    font-size: 9px !important;
+    gap: 4px !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Forms */
+  .form-row.c2,
+  .form-row.c3,
+  .form-row.c4 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  /* Date nav */
+  .date-nav {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+  .date-nav-btn {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 13px !important;
+  }
+  .date-nav-today {
+    font-size: 10px !important;
+    padding: 0 10px !important;
+    height: 30px !important;
+    display: inline-block !important;
+  }
+  .date-picker {
+    font-size: 11px !important;
+    height: 30px !important;
+    padding: 2px 6px !important;
+  }
+
+  /* Calendar */
+  .cal-day {
+    min-height: 44px !important;
+    padding: 4px 2px !important;
+  }
+  .cal-day-num {
+    font-size: 10px !important;
+  }
+  .cal-hdr {
+    font-size: 8px !important;
+    padding: 4px 0 !important;
+  }
+  .cal-day-dots .cal-dot {
+    width: 4px !important;
+    height: 4px !important;
+  }
+
+  /* Recipe */
+  .recipe-layout {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Modals */
+  .modal {
+    padding: 16px !important;
+    max-width: 98vw !important;
+    max-height: 95vh !important;
+  }
+  .modal-lg,
+  .modal-sm {
+    width: 98vw !important;
+  }
+  .modal-title {
+    font-size: 18px !important;
+  }
+
+  /* Tabs */
+  .tab-bar {
+    gap: 0 !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+  }
+  .tab-btn {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Sleep */
+  .sleep-log {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .sleep-duration {
+    font-size: 18px !important;
+    min-width: 45px !important;
+  }
+
+  /* Journal */
+  .journal-entry {
+    padding: 12px !important;
+  }
+  .journal-text {
+    font-size: 12px !important;
+  }
+
+  /* Workout */
+  .workout-session {
+    padding: 10px !important;
+  }
+  .workout-session .ws-name {
+    font-size: 13px !important;
+  }
+  .ws-exo {
+    font-size: 11px !important;
+  }
+
+  /* Export preview */
+  .export-preview {
+    padding: 12px !important;
+    font-size: 11px !important;
+  }
+  .export-preview .ep-title {
+    font-size: 18px !important;
+  }
+
+  /* Settings */
+  .settings-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    padding: 10px 0 !important;
+  }
+  .settings-val .form-input {
+    width: 100% !important;
+  }
+
+  /* Boutons dans les modals */
+  .modal-actions {
+    flex-wrap: wrap !important;
+  }
+  .modal-actions .btn {
+    flex: 1 !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+  }
+
+  /* Scrollbar fine pour la sidebar */
+  .sidebar::-webkit-scrollbar {
+    width: 2px !important;
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: var(--border2) !important;
+    border-radius: 99px !important;
+  }
+}
+
+/* ─── TRÈS PETITS ÉCRANS ─── */
+@media (max-width: 400px) {
+  .sidebar {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+  }
+
+  .main {
+    margin-left: 44px !important;
+    width: calc(100% - 44px) !important;
+  }
+
+  .page {
+    padding: 6px 8px !important;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 4px !important;
+  }
+  .quick-actions .qbtn {
+    font-size: 9px !important;
+    padding: 4px 4px !important;
+  }
+  .quick-actions .qbtn .icon {
+    font-size: 12px !important;
+  }
+
+  .page-title {
+    font-size: 16px !important;
+  }
+
+  .stat-value {
+    font-size: 18px !important;
+  }
+
+  .big-progress-circle {
+    width: 80px !important;
+    height: 80px !important;
+  }
+  .big-progress-circle svg {
+    width: 80px !important;
+    height: 80px !important;
+  }
+  .bpc-val {
+    font-size: 16px !important;
+  }
+  .bpc-label {
+    font-size: 7px !important;
+  }
+
+  .timer-display {
+    font-size: 24px !important;
+  }
+
+  .sidebar .nav-btn .nav-icon {
+    font-size: 16px !important;
+  }
+
+  .sidebar .brand-icon {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 12px !important;
+  }
+
+  .sidebar .sidebar-summary::after {
+    font-size: 12px !important;
+  }
+}
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
